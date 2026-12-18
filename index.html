@@ -1382,7 +1382,7 @@ function hurt(fromX){
   updateHud();
   if(L.hearts<=0){hideBubble();failPhase(v.caught);return}
   toast("");
-  showBubble(v.caught, v.effect+" Restam "+L.hearts+(L.hearts===1?" coração.":" corações."), v.deep);
+  showBubble(v.caught, v.effect+" "+(L.hearts===1?"Resta 1 coração.":"Restam "+L.hearts+" corações."), v.deep);
   L.hitPauseUntil=now+2000; /* bonequinha presa um instante, como no pneumo */
 }
 function step(dt,t){
@@ -1415,7 +1415,7 @@ function step(dt,t){
     L.hearts--;updateHud();beep(160,.3,"triangle");
     if(L.hearts<=0){failPhase("Você caiu nas profundezas do metabolismo.");return}
     pl.x=L.checkpoint;pl.y=L.checkpointY;pl.vx=0;pl.vy=0;pl.invuln=90;
-    toast("Você caiu e perdeu um coração. Restam "+L.hearts+".");
+    toast("Você caiu e perdeu um coração. "+(L.hearts===1?"Resta 1 coração.":"Restam "+L.hearts+" corações."));
   }
   L.enemies.forEach(function(e){
     e.x+=e.dir*e.sp*(dt/16.7);
